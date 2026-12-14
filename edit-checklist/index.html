@@ -69,14 +69,14 @@ const S=[
 {h:"1. Rough cut",a:"note1.mp3",tr:"When we get a video, we need to bring it all into the editor and then divide it into sections. We need to remove unnecessary parts from each section. We need to check whether the parts are good or not. After that, when we combine all these, wherever the context changes or something could be misunderstood, you should add B-roll. All of that will be overlaid. The important thing with B-roll is not to cover an expression.",
  s:[["Import all footage",""],["Split into sections",""],["Cut the unwanted parts",""],["Add B-roll (where the topic changes)",""],["Don't cover key expressions with B-roll",""]]},
 {h:"2. Pacing",a:"note2.mp3",tr:"Find the best hook for the front. Don't just keep the same line as it is. It will take time to adjust the hook — you can build it from both of the hooks. Adjust the overall speed. When you hear it, the speed should still sound natural, not very different from how we talk. But don't leave it at normal speed, because people watch very quickly. Then always try to keep it under 60 seconds.",
- s:[["Start with the best hook",""],["Shape the hook",""],["Speed up the narration a little",""],["Keep it under 60 seconds",""]]},
+ s:[["Start with the best hook (add 2 hooks max)",""],["Speed up the narration a little",""],["Keep it under 60 seconds",""]]},
 {h:"3. Sound",a:"note3.mp3",tr:"After that we have to select the music. When we select the music, we have to set the audio, then we have to duck the audio. Also check where sound is coming from the B-roll. After all this, we will add the end video. After the overlaying of the video, we will decide where to end the video.",
  s:[["Pick the music",""],["Duck the music under the voice",""],["Check B-roll for unwanted sound",""],["Add the end video",""],["Set the end point",""]]},
 {h:"4. Finishing",a:"note4.mp3",tr:"After this, we need to put the captions in using the app and translate them into English. Then we need to apply the minimal style we want to choose. Then we need to read the captions and see if there are any mistakes. First, check that Kanchiberry is spelled K-A-N-C-H-I-B-E-R-R-Y, or correct it. If there are any errors in a sentence, correct it in the written form. Then preview it and show it to me. Then upload it.",
  s:[["Add English captions",""],["Apply caption style: Minima",""],["Proofread the captions",""],["Spell the brand KANCHIBERRY",""],["Fix any wrong sentences",""],["Show Bonie the preview for approval",""],["Upload",""]]}
 ];
 const steps=[];S.forEach((x,i)=>x.s.forEach(s=>steps.push({sec:i,t:s[0],d:s[1]})));
-const K="kanchiberry-edit-checklist-v5";
+const K="kanchiberry-edit-checklist-v6";
 let done=new Set(),hist=[];try{const v=JSON.parse(localStorage.getItem(K)||"{}");done=new Set((v.d||[]).filter(i=>i<steps.length));hist=(v.h||[]).filter(i=>done.has(i))}catch(e){}
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let k=0;
