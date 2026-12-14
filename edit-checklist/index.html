@@ -66,10 +66,10 @@ const S=[
 {h:"3. Sound & branding",a:"note3.mp3",tr:"After that we have to select the music. When we select the music, we have to set the audio, then we have to duck the audio. Also check where sound is coming from the B-roll. After all this, we will add the end video. After the overlaying of the video, we will decide where to end the video.",
  s:[["Pick the music",""],["Duck the music under the voice",""],["Check B-roll for unwanted sound",""],["Add the end clip - Kanchiberry Logo",""],["Add Kanchiberry watermark for the entire video (top right)",""],["Set the end point",""]]},
 {h:"4. Finishing",a:"note4.mp3",tr:"After this, we need to put the captions in using the app and translate them into English. Then we need to apply the minimal style we want to choose. Then we need to read the captions and see if there are any mistakes. First, check that Kanchiberry is spelled K-A-N-C-H-I-B-E-R-R-Y, or correct it. If there are any errors in a sentence, correct it in the written form. Then preview it and show it to me. Then upload it.",
- s:[["Add English captions, check for mistakes",""],["Apply caption style: Minima",""],["Spellcheck KANCHIBERRY in caption",""],["Fix any wrong sentences",""],["Show Bonie the preview for approval",""],["Upload",""]]}
+ s:[["Add English captions, check for mistakes",""],["Apply caption style: Minima",""],["Spellcheck KANCHIBERRY in caption",""],["Show Bonie the preview for approval",""],["Upload",""]]}
 ];
 const steps=[];S.forEach((x,i)=>x.s.forEach(s=>steps.push({sec:i,t:s[0],d:s[1]})));
-const K="kanchiberry-edit-checklist-v9";
+const K="kanchiberry-edit-checklist-v10";
 let done=new Set(),hist=[];try{const v=JSON.parse(localStorage.getItem(K)||"{}");done=new Set((v.d||[]).filter(i=>i<steps.length));hist=(v.h||[]).filter(i=>done.has(i))}catch(e){}
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let k=0;
