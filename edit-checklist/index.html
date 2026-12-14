@@ -67,7 +67,7 @@ details p{margin:6px 0 0;padding:10px 14px;border-left:3px solid var(--gold);bac
 <script>{
 const S=[
 {h:"1. Rough cut",a:"note1.mp3",tr:"When we get a video, we need to bring it all into the editor and then divide it into sections. We need to remove unnecessary parts from each section. We need to check whether the parts are good or not. After that, when we combine all these, wherever the context changes or something could be misunderstood, you should add B-roll. All of that will be overlaid. The important thing with B-roll is not to cover an expression.",
- s:[["Bring all the footage into the editor",""],["Divide the video into sections",""],["Remove the unnecessary parts from each section",""],["Join the sections together",""],["Add B-roll wherever the context changes or a point could be misunderstood","Lay it as an overlay on top of the main video"],["Make sure B-roll never covers an important expression","Keep the speaker's face visible at the key moments"]]},
+ s:[["Bring all the footage into the editor",""],["Divide the video into sections",""],["Add B-roll wherever the context changes or a point could be misunderstood","Lay it as an overlay on top of the main video"],["Make sure B-roll never covers an important expression","Keep the speaker's face visible at the key moments"]]},
 {h:"2. Hook, pace and length",a:"note2.mp3",tr:"Find the best hook for the front. Don't just keep the same line as it is. It will take time to adjust the hook — you can build it from both of the hooks. Adjust the overall speed. When you hear it, the speed should still sound natural, not very different from how we talk. But don't leave it at normal speed, because people watch very quickly. Then always try to keep it under 60 seconds.",
  s:[["Find the best hook and put it at the very start",""],["Don't just use the line as it is — shape the hook","You can combine parts of both hooks; take the time to get it right"],["Speed up the overall pace","Faster than normal speed, but it should still sound natural"],["Keep the whole video under 60 seconds",""]]},
 {h:"3. Music, B-roll sound and ending",a:"note3.mp3",tr:"After that we have to select the music. When we select the music, we have to set the audio, then we have to duck the audio. Also check where sound is coming from the B-roll. After all this, we will add the end video. After the overlaying of the video, we will decide where to end the video.",
@@ -76,7 +76,7 @@ const S=[
  s:[["Generate captions in the app and translate them into English",""],["Apply caption style as Minima",""],["Read every caption for mistakes",""],["Check the brand is spelled KANCHIBERRY everywhere","K-A-N-C-H-I-B-E-R-R-Y — fix any other spelling"],["Correct any wrong sentences in the captions",""],["Preview the full video and show it to Bonie for approval.","Don't upload before approval"],["Upload the video",""]]}
 ];
 const steps=[];S.forEach((x,i)=>x.s.forEach(s=>steps.push({sec:i,t:s[0],d:s[1]})));
-const K="kanchiberry-edit-checklist-v2";
+const K="kanchiberry-edit-checklist-v3";
 let done=new Set(),hist=[];try{const v=JSON.parse(localStorage.getItem(K)||"{}");done=new Set((v.d||[]).filter(i=>i<steps.length));hist=(v.h||[]).filter(i=>done.has(i))}catch(e){}
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let k=0;
