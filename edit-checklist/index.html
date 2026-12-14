@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shoot checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#1a0f12);--card:light-dark(#fff,#24161a);--ink:light-dark(#22161a,#f3e9e3);--mute:light-dark(#6f5f63,#bba9ad);--line:light-dark(#e8ddd2,#3a272c);--b:#7a1f35;--b2:light-dark(#7a1f35,#e07a92);--gold:#c79a3b;--done:light-dark(#f2ebe1,#20151a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--b);color:#fbf1ea;padding:28px 0 22px;position:sticky;top:0;z-index:5}
+header h1{font-size:clamp(28px,6vw,44px)}
+header p{margin:6px 0 14px;opacity:.85;font-size:15px}
+.bar{height:10px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;font-size:15px}
+.row b{font-size:18px}
+.ghost{background:transparent;border:1px solid rgba(255,255,255,.45);color:inherit;border-radius:8px;padding:8px 14px;min-height:44px}
+</style>
+<header><div class="wrap">
+<h1>Kanchiberry reel — edit checklist</h1>
+<p>Work top to bottom. Each step unlocks after the one before it is ticked.</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="row"><span><b id="count">0</b> of <span id="total">0</span> steps done</span><span><button class="ghost" id="undo">Undo last tick</button> <button class="ghost" id="reset">Start over</button></span></div>
+</div></header>
+
+<style>
+#now{margin:22px 0 6px;padding:16px 18px;border-radius:12px;background:var(--card);border:2px solid var(--b2)}
+#now small{color:var(--b2);font-weight:700;font-size:13px}
+#now div{font-size:19px;font-weight:600;margin-top:2px}
+#now button{margin-top:12px;background:var(--b);color:#fff;border:0;border-radius:8px;padding:10px 18px;min-height:44px;font-weight:700}
+</style>
+<main class="wrap">
+<div id="now" aria-live="polite"></div>
+<div id="list"></div>
+<p class="note">Transcribed automatically from the voice notes and lightly cleaned up. If a step reads oddly, play the note in that section.</p>
+</main>
+
+<style>
+section{margin:26px 0}
+section h2{font-size:clamp(24px,4.5vw,30px);color:var(--b2)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px;color:var(--mute);font-size:14px}
+audio{height:36px;max-width:100%}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;cursor:pointer}
+li input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--b)}
+li .n{flex:none;width:28px;color:var(--mute);font-weight:700;font-size:14px;padding-top:2px}
+li .t b{display:block;font-weight:600}
+li .t span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+li.done label{background:var(--done)}li.done .t b{text-decoration:line-through;text-decoration-color:var(--mute);color:var(--mute)}
+li.locked label{opacity:.5;cursor:not-allowed}
+li.cur label{border:2px solid var(--b2);box-shadow:0 2px 10px rgba(122,31,53,.15)}
+details{margin-top:10px;font-size:14px;color:var(--mute)}
+summary{cursor:pointer;min-height:32px;padding-top:4px;color:var(--b2);font-weight:600}
+details p{margin:6px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:var(--card)}
+.note{font-size:13px;color:var(--mute);margin:30px 0 48px}
+.fin{padding:18px;border-radius:12px;background:var(--b);color:#fff;font-size:18px;font-weight:600;margin:22px 0 6px}
+</style>
+
+<script>{
+const S=[
+{h:"1. Rough cut",a:"note1.mp3",tr:"When we get a video, we need to bring it all into the editor and then divide it into sections. We need to remove unnecessary parts from each section. We need to check whether the parts are good or not. After that, when we combine all these, wherever the context changes or something could be misunderstood, you should add B-roll. All of that will be overlaid. The important thing with B-roll is not to cover an expression.",
+ s:[["Bring all the footage into the editor",""],["Divide the video into sections",""],["Remove the unnecessary parts from each section",""],["Check each section and keep only the good parts",""],["Join the sections together",""],["Add B-roll wherever the context changes or a point could be misunderstood","Lay it as an overlay on top of the main video"],["Make sure B-roll never covers an important expression","Keep the speaker's face visible at the key moments"]]},
+{h:"2. Hook, pace and length",a:"note2.mp3",tr:"Find the best hook for the front. Don't just keep the same line as it is. It will take time to adjust the hook — you can build it from both of the hooks. Adjust the overall speed. When you hear it, the speed should still sound natural, not very different from how we talk. But don't leave it at normal speed, because people watch very quickly. Then always try to keep it under 60 seconds.",
+ s:[["Find the best hook and put it at the very start",""],["Don't just use the line as it is — shape the hook","You can combine parts of both hooks; take the time to get it right"],["Speed up the overall pace","Faster than normal speed, but it should still sound natural"],["Keep the whole video under 60 seconds",""]]},
+{h:"3. Music, B-roll sound and ending",a:"note3.mp3",tr:"After that we have to select the music. When we select the music, we have to set the audio, then we have to duck the audio. Also check where sound is coming from the B-roll. After all this, we will add the end video. After the overlaying of the video, we will decide where to end the video.",
+ s:[["Select the music",""],["Duck the music under the voice","Voice must stay clear over the music"],["Check the B-roll clips for unwanted sound","Find where any sound is coming from the B-roll and fix it"],["Add the end video",""],["Decide exactly where the video ends",""]]},
+{h:"4. Captions, review and upload",a:"note4.mp3",tr:"After this, we need to put the captions in using the app and translate them into English. Then we need to apply the minimal style we want to choose. Then we need to read the captions and see if there are any mistakes. First, check that Kanchiberry is spelled K-A-N-C-H-I-B-E-R-R-Y, or correct it. If there are any errors in a sentence, correct it in the written form. Then preview it and show it to me. Then upload it.",
+ s:[["Generate captions in the app and translate them into English",""],["Apply a minimal caption style",""],["Read every caption for mistakes",""],["Check the brand is spelled KANCHIBERRY everywhere","K-A-N-C-H-I-B-E-R-R-Y — fix any other spelling"],["Correct any wrong sentences in the captions",""],["Preview the full video and show it to the owner for approval","Don't upload before approval"],["Upload the video",""]]}
+];
+const steps=[];S.forEach((x,i)=>x.s.forEach(s=>steps.push({sec:i,t:s[0],d:s[1]})));
+const K="kanchiberry-edit-checklist-v1";
+let n=0;try{n=Math.min(steps.length,parseInt(localStorage.getItem(K))||0)}catch(e){}
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let k=0;
+document.getElementById('list').innerHTML=S.map((x,i)=>`<section id="sec${i+1}"><h2>${esc(x.h)}</h2>
+<div class="meta"><span>Voice note ${i+1}</span><audio controls preload="none" src="${x.a}"></audio></div>
+<ol>${x.s.map(s=>{const j=k++;return `<li id="s${j}"><label><input type="checkbox" data-i="${j}"><span class="n">${j+1}</span><span class="t"><b>${esc(s[0])}</b>${s[1]?`<span>${esc(s[1])}</span>`:''}</span></label></li>`}).join('')}</ol>
+<details><summary>What was said in this note</summary><p>${esc(x.tr)}</p></details></section>`).join('');
+document.getElementById('total').textContent=steps.length;
+function save(){try{localStorage.setItem(K,n)}catch(e){}}
+function draw(){
+ steps.forEach((s,j)=>{const li=document.getElementById('s'+j),cb=li.querySelector('input');
+  cb.checked=j<n;cb.disabled=!(j===n||j===n-1);
+  li.className=j<n?'done':j===n?'cur':'locked'});
+ document.getElementById('count').textContent=n;
+ document.getElementById('fill').style.width=(n/steps.length*100)+'%';
+ const now=document.getElementById('now');
+ if(n>=steps.length){now.innerHTML=`<small>All done</small><div>Every step is ticked. The video is ready.</div>`;return}
+ const s=steps[n];
+ now.innerHTML=`<small>Step ${n+1} of ${steps.length} · ${esc(S[s.sec].h)}</small><div>${esc(s.t)}</div>${s.d?`<span>${esc(s.d)}</span>`:''}<br><button id="mark">Mark done</button>`;
+ document.getElementById('mark').onclick=()=>{n++;save();draw();go()};
+}
+function go(){const el=document.getElementById('s'+Math.min(n,steps.length-1));if(el)el.scrollIntoView({block:'center',behavior:'smooth'})}
+document.getElementById('list').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target.checked&&i===n)n++;else if(!e.target.checked&&i===n-1)n--;save();draw()});
+document.getElementById('undo').onclick=()=>{if(n>0){n--;save();draw();go()}};
+let armed=false;const rb=document.getElementById('reset');
+rb.onclick=()=>{if(!armed){armed=true;rb.textContent='Tap again to clear';setTimeout(()=>{armed=false;rb.textContent='Start over'},3000);return}n=0;save();draw();go();armed=false;rb.textContent='Start over'};
+draw();
+}</script>
+</body></html>
